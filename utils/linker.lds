@@ -9,6 +9,7 @@ PHDRS
    phboot  PT_LOAD FLAGS (7);
    phstack PT_LOAD FLAGS (6);
    phsetup PT_LOAD FLAGS (7);
+   phuser  PT_LOAD FLAGS(7);
 }
 
 SECTIONS
@@ -27,4 +28,13 @@ SECTIONS
    /DISCARD/ : { *(.note* .indent .comment)      } : phsetup
 
    __kernel_end__ = .;
+
+   . = 0x400000;
+   .user     : ALIGN(4096)
+   {
+      __user_start__ = .;
+      KEEP(*(.user))
+      . = ALIGN(4096);
+      __user_end__ = .;
+   } : phuser
 }

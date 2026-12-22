@@ -27,7 +27,7 @@ void add_tss_seg_desc(seg_desc_t *desc_ptr) {
     memset(&tss, 0, sizeof(tss));
 
     tss.s0.ss = GDT_KRN_DATA;
-    tss.s0.esp = 0x00501000;
+    tss.s0.esp = 0x00501000;    // Initialisation
 
     uint32_t tss_base = (uint32_t)&tss;
     uint32_t tss_limit = (sizeof(tss_t) - 1);
@@ -45,7 +45,7 @@ void add_tss_seg_desc(seg_desc_t *desc_ptr) {
 
 void init_gdtr(seg_desc_t *new_gdt) {
     gdt_reg_t new_gdtr;
-    new_gdtr.limit = (sizeof(seg_desc_t) * GDT_SIZE) - 1;
+    new_gdtr.limit = (sizeof(seg_desc_t) * GDT_LEN) - 1;
     new_gdtr.desc = new_gdt;
     new_gdtr.addr = (offset_t)new_gdt;
 

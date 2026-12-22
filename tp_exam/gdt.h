@@ -10,7 +10,7 @@
 #define GDT_USR_CODE   gdt_usr_seg_sel(3)  // 0x1B
 #define GDT_USR_DATA   gdt_usr_seg_sel(4)  // 0x23
 #define GDT_TSS        gdt_krn_seg_sel(5)  // 0x28
-#define GDT_SIZE       6
+#define GDT_LEN 6
 
 void init_gdtr(seg_desc_t *new_gdt);
 seg_desc_t *init_gdt(void);

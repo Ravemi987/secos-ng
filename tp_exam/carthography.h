@@ -30,6 +30,37 @@
 #define PGD_T2_ADDR           0x00800000
 #define PTB_T2_START          0x00801000
 
+
+/*
+On aura besoin d'environ 3 PTB (12 Mo).
+Pour rappel, nous avons décidé de la carthographie suivante :  
+
+Section                     Adresses physiques			Taille      	Présent dans quel PGD 			Droits
+
+Section noyau      			0x00000000 à 0x003FFFFF		4 Mo			Noyau, T1, T2					lvl = 0, rw = 1
+Section utilisateurs		commence à 0x00400000		>= 4 Ko			T1, T2							lvl = 1, rw = 1
+
+PGD Noyau					commence à 0x00600000		4 Ko			Noyau, T1, T2					lvl = 0, rw = 1
+PTB Noyau					commence à 0x00601000		4 Ko chacune	Noyau, T1, T2					lvl = 0, rw = 1
+
+PGD T1						commence à 0x00700000		4 Ko			Noyau, T1, T2					lvl = 0, rw = 1
+PTB T1						commence à 0x00701000		4 Ko chacune	Noyau, T1, T2					lvl = 0, rw = 1
+
+PGD T2						commence à 0x00800000		4 Ko		    Noyau, T1, T2					lvl = 0, rw = 1
+PTB T2						commence à 0x00801000		4 Ko chacune	Noyau, T1, T2					lvl = 0, rw = 1
+
+Pile noyau T1				commence à 0x00500000		4 Ko			Noyau, T1, T2					lvl = 0, rw = 1
+Pile noyau T2				commence à 0x00501000		4 Ko			Noyau, T1, T2					lvl = 0, rw = 1
+
+Pile user T1				commence à 0x00900000		4 Ko			T1								lvl = 1, rw = 1
+Pile user T2				commence à 0x00901000		4 Ko			T2								lvl = 1, rw = 1
+
+Page partagée				commence à 0x00A00000		4 Ko			T1, T2							lvl = 1, rw = 1 
+Adresse virtuelle T1 : 0x00A01000
+Adresse virtuelle T2 : 0x00A02000
+*/
+#define PTB_NR                3
+
 /* -------------------------------------------------------------------------- */
 /* Piles utilisateur (4 Ko chacune, lvl = 1)                               */
 /* -------------------------------------------------------------------------- */
@@ -43,7 +74,7 @@
 /* Mémoire partagée (4 Ko, lvl = 1)                                        */
 /* -------------------------------------------------------------------------- */
 #define SHARED_PAGE_PHYS      0x00A00000
-#define SHARED_PAGE_VADDR_T1  0x00B00000
-#define SHARED_PAGE_VADDR_T2  0x00C00000
+#define SHARED_PAGE_VADDR_T1  0x00A01000
+#define SHARED_PAGE_VADDR_T2  0x00A02000
 
 #endif

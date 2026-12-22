@@ -1,7 +1,7 @@
 #include "gdt.h"
 
 /** TSS structure */
-static tss_t tss;
+tss_t tss;
 /** GDT array */
 static seg_desc_t gdt[7] __attribute__((aligned(8)));
 

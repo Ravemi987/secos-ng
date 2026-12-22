@@ -24,6 +24,12 @@ void intr_init()
    set_idtr(idtr);
 }
 
+void intr_set_dpl(uint8_t vector, uint8_t dpl)
+{
+   IDT[vector].dpl = dpl;
+   IDT[vector].p   = 1;
+}
+
 void __regparm__(1) intr_hdlr(int_ctx_t *ctx)
 {
    debug("\nIDT event\n"

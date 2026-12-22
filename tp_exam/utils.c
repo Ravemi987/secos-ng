@@ -1,5 +1,9 @@
 #include "utils.h"
 
+
+/* Pagination */
+
+
 /* Affiche une plage de pages contigues */
 static void print_range(uint32_t start_v, uint32_t start_p, uint32_t count,
                         uint32_t lvl, uint32_t rw) {
@@ -65,3 +69,26 @@ void print_paging(const char *name, pde32_t *pgd) {
     }
 }
 
+
+/* Tasks */
+
+
+void print_task_init(uint32_t id, task_t *tasks) {
+    task_t *t = &tasks[id];
+    uint32_t *sp = (uint32_t *)t->kstack_top;
+
+    debug("=== Task %u ===\n", id);
+    debug("  pgd        = 0x%08x\n", (unsigned int)t->pgd);
+
+    debug("  tss_esp0   = 0x%08x\n", t->tss_esp0);
+    debug("  kstack_top = 0x%08x (diff = %d octets, attendu: 52)\n",
+          t->kstack_top, (int)(t->tss_esp0 - t->kstack_top));
+
+    debug("  --- Contenu de la pile (de sp vers tss_esp0) ---\n");
+    debug("  pusha[0..7] : 0x%x .. 0x%x (attendu: 0)\n", sp[0], sp[7]);
+    debug("  EIP         : 0x%08x\n", sp[8]);
+    debug("  CS          : 0x%08x\n", sp[9]);
+    debug("  EFLAGS      : 0x%08x (IF=%d)\n", sp[10], (sp[10] >> 9) & 1);
+    debug("  ESP (user)  : 0x%08x\n", sp[11]);
+    debug("  SS          : 0x%08x\n", sp[12]);
+}

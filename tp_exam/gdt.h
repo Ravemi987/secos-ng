@@ -19,6 +19,8 @@
 #define GDT_TSS gdt_krn_seg_sel(5)      // 0x28
 #define GDT_LEN 6
 
+extern tss_t tss;
+
 /**
  * @fn init_gdtr(seg_desc_t *new_gdt)
  * @brief Initialise la GDT et la GDTR

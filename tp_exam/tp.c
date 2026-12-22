@@ -1,14 +1,16 @@
 /* GPLv2 (c) Airbus */
 #include <debug.h>
+#include <cr.h>
+#include <intr.h>
+#include "asm.h"
 #include "gdt.h"
 #include "paging.h"
+#include "task.h"
 #include "utils.h"
-
-
-void userland() {
-   debug("Hello World\n");
-   asm volatile("hlt");
-}
+#include "syscall.h"
+#include "user.h"
+#include "carthography.h"
+#include "irq.h"
 
 
 void tp() {
@@ -37,12 +39,22 @@ void tp() {
     print_paging("Kernel", pgd_krn);
     print_paging("Task 1", pgd_t1);
     print_paging("Task 2", pgd_t2);
+    debug("\n");
 
-    /* Execution de code en ring 3 */
+    /* IDT */
+    register_irq();
+    register_syscall();
+    
+    /* Initialisation des taches utilisateurs */
 
-    fptr32_t target;
-    target.offset = (offset_t)userland;
-    target.segment = GDT_KRN_CODE;
+    init_task(tasks, 0, (uint32_t)user1, USTACK_T1_TOP, KSTACK_T1_TOP, (uint32_t)pgd_t1);
+    init_task(tasks, 1, (uint32_t)user2, USTACK_T2_TOP, KSTACK_T2_TOP, (uint32_t)pgd_t2);
 
-	farjump(target);
+    print_task_init(0, tasks);
+    print_task_init(1, tasks);
+    debug("\n");
+
+    /* Activation des interruptions */
+    force_interrupts_on();
+    while(1);
 }

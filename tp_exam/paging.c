@@ -94,10 +94,10 @@ static pde32_t *init_task_paging(uint32_t pgd_addr, uint32_t ptb_start,
     // 8 - 12 Mo (ptb2) : pgd/ptb T2, piles user T1, page / adresses virtuelles partagées 
     identity_map(pgd, ptb2, PGD_T2_ADDR, PTB_T2_START + PTB_NR * PAGE_SIZE, PG_KRN | PG_RW); // 0x00800000 à 0x00804000 (PGD/PTB T2)
     identity_map(pgd, ptb2, ustack_base, ustack_top, PG_USR | PG_RW); // Pile de la task user
+    
     map_page(pgd, ptb2, shared_vaddr, SHARED_PAGE_PHYS, PG_USR | PG_RW); // Page partagée
     
     return pgd;
-
 }
 
 pde32_t *init_T1_paging(void) {

@@ -56,13 +56,4 @@ pde32_t *init_T2_paging(void);
  */
 void enable_paging(pde32_t *pgd_krn);
 
-/**
- * @fn print_paging(const char *name, pde32_t *pgd)
- * @brief Affiche les informations de pagination pour une table donnée.
- * 
- * @param[in] name Nom de la table de pagination à afficher.
- * @param[in] pgd Pointeur vers la table de pagination à afficher.
- */
-void print_paging(const char *name, pde32_t *pgd);
-
 #endif

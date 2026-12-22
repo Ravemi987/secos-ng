@@ -2,6 +2,7 @@
 #include <debug.h>
 #include "gdt.h"
 #include "paging.h"
+#include "utils.h"
 
 
 void userland() {

@@ -1,10 +1,19 @@
 #include "gdt.h"
 
+/** TSS structure */
 static tss_t tss;
+/** GDT array */
 static seg_desc_t gdt[7] __attribute__((aligned(8)));
 
-
-void add_seg_desc(seg_desc_t *desc_ptr, uint32_t type, uint32_t dpl) {
+/**
+ * @fn add_seg_desc(seg_desc_t *desc_ptr, uint32_t type, uint32_t dpl)
+ * @brief Ajoute un descripteur de segment à la GDT.
+ * 
+ * @param[in, out] desc_ptr Pointeur vers l'emplacement où le descripteur de segment sera ajouté dans la GDT.
+ * @param[in] type Type du segment (code, données, etc.).
+ * @param[in] dpl Niveau de privilège du segment.
+ */
+static void add_seg_desc(seg_desc_t *desc_ptr, uint32_t type, uint32_t dpl) {
     memset(desc_ptr, 0, sizeof(seg_desc_t));
 
     desc_ptr->limit_1 = 0xFFFF;
@@ -22,7 +31,14 @@ void add_seg_desc(seg_desc_t *desc_ptr, uint32_t type, uint32_t dpl) {
     desc_ptr->g = 1;
 }
 
-void add_tss_seg_desc(seg_desc_t *desc_ptr) {
+/**
+ * @fn add_tss_seg_desc(seg_desc_t *desc_ptr)
+ * @brief Ajoute un descripteur de segment TSS (Task State Segment) à la GDT. 
+ * 
+ * @param[in, out] desc_ptr Pointeur vers l'emplacement où le descripteur de segment TSS sera ajouté dans la GDT.
+ */
+static void add_tss_seg_desc(seg_desc_t *desc_ptr) {
+    // On initialise le descripteur TSS à zéro et on configure les champs nécessaires pour le TSS.
     memset(desc_ptr, 0, sizeof(desc_ptr));
     memset(&tss, 0, sizeof(tss));
 

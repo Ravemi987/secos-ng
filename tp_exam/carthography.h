@@ -1,3 +1,10 @@
+/**
+ * @file carthography.h
+ * @brief Définitions des adresses physiques et virtuelles pour la cartographie mémoire du projet. 
+ * @date 2026-12-22
+ * 
+ */
+
 #ifndef __CARTOGRAPHY_H__
 #define __CARTOGRAPHY_H__
 

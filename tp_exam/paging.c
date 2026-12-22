@@ -3,7 +3,6 @@
 #include "paging.h"
 #include "carthography.h"
 
-
 /* Fonction faite par l'IA pour un affichage propre des plages contigues en mémoire */
 void print_paging(const char *name, pde32_t *pgd) {
     debug("\n=== %s (PGD @ 0x%08x) ===\n", name, (uint32_t)pgd);
@@ -71,7 +70,17 @@ void map_page(pde32_t *pgd, pte32_t *ptb, uint32_t vaddr, uint32_t paddr, uint32
     pg_set_entry(&ptb[ptb_idx], flags, page_get_nr(paddr));
 }
 
-void identity_map(pde32_t *pgd, pte32_t *ptb, uint32_t start, uint32_t end, uint32_t flags) {
+/**
+ * @fn identity_map(pde32_t *pgd, pte32_t *ptb, uint32_t start, uint32_t end, uint32_t flags)
+ * @brief Effectue un mappage d'identité pour une plage d'adresses mémoire. 
+ * 
+ * @param[in, out] pgd Pointeur vers la table de pagination.
+ * @param[in, out] ptb Pointeur vers la table de pages.
+ * @param[in] start Adresse de départ de la plage.
+ * @param[in] end Adresse de fin de la plage.
+ * @param[in] flags Drapeaux de configuration pour la page. 
+ */
+static void identity_map(pde32_t *pgd, pte32_t *ptb, uint32_t start, uint32_t end, uint32_t flags) {
     for (uint32_t addr = start; addr < end; addr += PAGE_SIZE) {
         map_page(pgd, ptb, addr, addr, flags);
     }
@@ -102,7 +111,18 @@ pde32_t *init_krn_paging(void) {
     return pgd_krn;
 }
 
-pde32_t *init_task_paging(uint32_t pgd_addr, uint32_t ptb_start, 
+/**
+ * @fn init_task_paging(uint32_t pgd_addr, uint32_t ptb_start, uint32_t ustack_base, uint32_t ustack_top, uint32_t shared_vaddr)
+ * @brief Initialise la pagination pour une tâche utilisateur.
+ * 
+ * @param[in] pgd_addr Adresse de la table de pagination.
+ * @param[in] ptb_start Adresse de départ de la table de pages.
+ * @param[in] ustack_base Base de la pile utilisateur.
+ * @param[in] ustack_top Sommet de la pile utilisateur.
+ * @param[in] shared_vaddr Adresse virtuelle de la page partagée.
+ * @return pde32_t* Pointeur vers la table de pagination initialisée.
+ */
+static pde32_t *init_task_paging(uint32_t pgd_addr, uint32_t ptb_start, 
                          uint32_t ustack_base, uint32_t ustack_top, uint32_t shared_vaddr) {
     pde32_t *pgd = (pde32_t *)pgd_addr;
     pte32_t *ptb0 = (pte32_t *)(ptb_start + 0 * PAGE_SIZE);

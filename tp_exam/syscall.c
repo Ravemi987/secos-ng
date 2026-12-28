@@ -11,34 +11,42 @@ void __regparm__(1) syscall_handler(int_ctx_t *ctx) {
 
   /* Lecture du numéro d'appel système passé par user.c dans EAX */
   uint32_t nr = ctx->gpr.eax.raw;
-  uint32_t *counter;
   static uint32_t last_counter = 0;
 
   switch (nr) {
-  case SYS_COUNTER_NR:
+  case SYS_COUNTER_NR: {
     /* Lecture de l'adresse virtuelle ring 3 du compteur passée dans EBX par
      * sys_counter() */
-    counter = (uint32_t *)ctx->gpr.ebx.raw;
+    uint32_t addr = ctx->gpr.ebx.raw;
+    const volatile uint32_t *counter = (const volatile uint32_t *)addr;
 
     if (counter == NULL) {
       debug("[syscall] counter pointer is NULL\n");
       return;
     }
 
-    /* Déréférencement de la mémoire partagée dans le contexte CR3 actif pour
-     * afficher la valeur */
-    if (*counter != last_counter) {
-      debug("[syscall] counter = %u (vaddr=0x%x)\n", *counter,
-            (uint32_t)counter);
-      last_counter = *counter;
+    if ((addr < 0x00804000U) ||
+        (addr > (0x00A03000U - sizeof(uint32_t))) ||
+        ((addr & 0x3U) != 0)) {
+      debug("SYSCALL DENIED: invalid user address %p\n", (void *)addr);
+      return;
     }
 
+    /* Déréférencement de la mémoire partagée dans le contexte CR3 actif pour
+     * afficher la valeur */
+    uint32_t val = *counter;
+    if (val != last_counter) {
+      debug("[syscall] counter = %u (vaddr=0x%x)\n", val, addr);
+      last_counter = val;
+    }
     break;
+  }
   default:
     debug("[syscall] unknown syscall nr %u\n", nr);
     break;
   }
 }
+
 
 /**
  * @fn void syscall_isr(void)

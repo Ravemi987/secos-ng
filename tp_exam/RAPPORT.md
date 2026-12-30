@@ -1,4 +1,4 @@
-# TP Exam SecOS (`tp_exam`)
+# DM secos
 
 Notes de rendu pour la cartographie mémoire, la suite de tests et les commandes de lancement sous QEMU.
 
@@ -55,20 +55,14 @@ Adresses virtuelles de la page partagée :
 
 Les modifications liées à l'intégration des tests (`tp_exam/Makefile`, `tp_exam/tp.c`, `tp_exam/user.c`) sont regroupées dans `tp_exam/tests.patch`.
 
-Pour vérifier qu'il s'applique proprement :
-
-```bash
-git -C .. apply --check tp_exam/tests.patch
-```
-
-### Non destructifs
+### Tests non-destructifs
 
 * `syscall_pointer_guards` : vérifie le rejet des pointeurs invalides / hors périmètre (ex. `NULL`, `0x100000`, `0x600000`, `0xa03000`, `0xdeadbeef`, `0xfffffffc`, `0xa01001`) et le skip de `0xa02000` sous `pgd_krn`.
 * `syscall_abi_and_logs` : contrôle l'ABI des syscalls et les logs d'erreur (dont `unknown syscall nr 57005`).
 * `gdt_bounds_and_selectors` : lit `GDTR` (base, limite) et les sélecteurs actifs (`CS`, `DS`, `SS`, `TR`).
 * `stacks_and_preemption` : vérifie que `ESP` reste stable avant/après et que la préemption tourne bien.
 
-### Sondes destructives (à lancer à part)
+### Tests destructives (à lancer à part)
 
 * `test_paging_isolation_and_user_span` (`CRASH_TEST_PAGING`) : lecture forcée sur `0x00A02000U` pour tester `#PF` (`int #14`).
 * `test_gdt_invalid_selector_crash` (`CRASH_TEST_GDT`) : chargement de `0xFFF8` hors GDT pour tester `#GP` (`int #13`).
@@ -83,11 +77,11 @@ git -C .. apply --check tp_exam/tests.patch
 * Sonde `#GP` : OK (`int #13`, `error 0xfff8`, `index:8191`, `fatal exception !`).
 * Sonde `#PF` : `run_all_tests` et `test_paging_isolation_and_user_span` sont bien dans `kernel.elf` (`nm`), par contre sur nos runs QEMU c'est `#GP` qui sort en premier (pas de log `#PF` isolé).
 
-Les garde-fous mémoire, la GDT et les piles tiennent la route. Pour `fatal exception !` à la fin du run `#GP`, c'est normal : la sonde provoque une faute fatale volontaire, donc le handler dump l'état et coupe l'exécution au lieu de continuer.
+Les garde-fous mémoire, la GDT et les piles sont valides. Pour `fatal exception !` à la fin du run `#GP`, c'est le comportemrnt attendu : la sonde provoque une faute fatale volontaire, donc le handler dump l'état et coupe l'exécution au lieu de continuer.
 
 ## 5. Lancement
 
-Toujours faire `make clean` avant de changer les flags pour éviter de garder de vieux `.o`.
+Toujours faire `make clean` avant de changer les flags pour éviter de garder d'anciens `.o`.
 
 Nominal :
 

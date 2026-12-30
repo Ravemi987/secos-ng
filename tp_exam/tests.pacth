@@ -1,0 +1,66 @@
+diff --git a/tp_exam/Makefile b/tp_exam/Makefile
+index d4d0cd5..31fad18 100644
+--- a/tp_exam/Makefile
++++ b/tp_exam/Makefile
+@@ -2,5 +2,13 @@
+ 
+ include ../utils/config.mk
+ objects += tp.o paging.o gdt.o syscall.o task.o user.o utils.o irq.o
++
++TEST_DEFS ?=
++ifneq ($(strip $(ENABLE_TESTS)$(TEST_DEFS)),)
++objects += tests.o
++CFLAGS += -DENABLE_TESTS $(TEST_DEFS)
++endif
++
+ include ../utils/rules.mk
+ #-include $(dependencies)
++
+diff --git a/tp_exam/tp.c b/tp_exam/tp.c
+index 1ab79c0..226bb70 100644
+--- a/tp_exam/tp.c
++++ b/tp_exam/tp.c
+@@ -12,6 +12,9 @@
+ #include "carthography.h"
+ #include "irq.h"
+ 
++#ifdef ENABLE_TESTS
++#include "tests.h"
++#endif
+ 
+ void tp() {
+     /* Segmentation */
+@@ -44,6 +47,11 @@ void tp() {
+     /* IDT */
+     register_irq();
+     register_syscall();
++
++#ifdef ENABLE_TESTS
++    run_all_tests();
++    debug("\n");
++#endif
+     
+     /* Initialisation des taches utilisateurs */
+ 
+@@ -58,3 +66,4 @@ void tp() {
+     force_interrupts_on();
+     while(1);
+ }
++
+diff --git a/tp_exam/user.c b/tp_exam/user.c
+index 054ac0e..9843255 100644
+--- a/tp_exam/user.c
++++ b/tp_exam/user.c
+@@ -2,7 +2,6 @@
+ #include "syscall.h"
+ #include "carthography.h"
+ 
+-
+ __user void sys_counter(uint32_t *counter)
+ {
+     asm volatile (
+@@ -26,3 +25,4 @@ __user void user2(void) {
+         sys_counter(counter);
+     }
+ }
++

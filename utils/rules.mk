@@ -2,7 +2,7 @@
 
 define compile
 echo "    CC    $<"
-$(CC) $(INCLUDE) $(CFLAGS) -o $@ -c $<
+$(CC) $(INCLUDE) $(CFLAGS) -std=gnu17 -o $@ -c $<
 endef
 
 define depend

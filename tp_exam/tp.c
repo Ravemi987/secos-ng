@@ -12,6 +12,9 @@
 #include "carthography.h"
 #include "irq.h"
 
+#ifdef ENABLE_TESTS
+#include "tests.h"
+#endif
 
 void tp() {
     /* Segmentation */
@@ -44,6 +47,11 @@ void tp() {
     /* IDT */
     register_irq();
     register_syscall();
+
+#ifdef ENABLE_TESTS
+    run_all_tests();
+    debug("\n");
+#endif
     
     /* Initialisation des taches utilisateurs */
 
@@ -58,3 +66,4 @@ void tp() {
     force_interrupts_on();
     while(1);
 }
+

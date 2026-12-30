@@ -2,7 +2,6 @@
 #include "syscall.h"
 #include "carthography.h"
 
-
 __user void sys_counter(uint32_t *counter)
 {
     asm volatile (
@@ -26,3 +25,4 @@ __user void user2(void) {
         sys_counter(counter);
     }
 }
+

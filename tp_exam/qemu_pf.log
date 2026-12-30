@@ -1,0 +1,122 @@
+hit <ctl+a> <h> <enter>, for Qemu help
+c[?7l[2J[0mSeaBIOS (version Arch Linux 1.17.0-2-2)
+
+
+iPXE (http://ipxe.org) 00:03.0 C900 PCI2.10 PnP PMM+06FD4040+06F34040 C900
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from Floppy...
+GRUB Loading stage2............
+[01;01H[2J
+    GNU GRUB  version 0.94  (639K lower / 129920K upper memory)[04;02H┌─────────────────────────────────────────────────────────────────────────┐[05;02H│[05;76H│[06;02H│[06;76H│[07;02H│[07;76H│[08;02H│[08;76H│[09;02H│[09;76H│[10;02H│[10;76H│[11;02H│[11;76H│[12;02H│[12;76H│[13;02H│[13;76H│[14;02H│[14;76H│[15;02H│[15;76H│[16;02H│[16;76H│[17;02H└──────────────────────────────────────────────────────────────[17;64H[17;65H───────────┘
+      Use the ↑ and ↓ keys to select which entry is highlighted.
+      Press enter to boot the selected OS, 'e' to edit the
+      commands before booting, or 'c' for a command-line.[05;78H [05;03H[0;30;47m SecOS                                                                   [06;03H[0m                                                                         [07;03H                                                                         [08;03H                                                                         [09;03H                                                                         [10;03H                                                                         [11;03H                                 [11;35H[11;36H                                        [12;03H                                                                         [13;03H                                                                         [14;03H                                                                         [15;03H                                                                         [16;03H                                                                         [16;78H [01;01H[2J  Booting 'SecOS'
+
+root   (hd0,0)
+ Filesystem type is fat, partition type 0x6
+kernel /kernel.elf
+   [Multiboot-elf, <0x300000:0xc:0x0>, <0x300010:0x0:0x2000>, <0x302010:0x3d84:
+0x2d3c>, <0x400000:0x1000:0x0>, shtab=0x40[07;42H[07;43H12f8, entry=0x303010
+secos-1f1dfb9-3fc8768 (c) Airbus
+
+=== Kernel (PGD @ 0x600000) ===
+PGD[0] -> PTB @ 0x601000 [USR | RW]
+  0x0 - 0x400000 -> 0x0 - 0x400000  [KRN | RW] (ID)
+PGD[1] -> PTB @ 0x602000 [USR | RW]
+  0x500000 - 0x502000 -> 0x500000 - 0x502000  [KRN | RW] (ID)
+  0x600000 - 0x604000 -> 0x600000 - 0x604000  [KRN | RW] (ID)
+  0x700000 - 0x704000 -> 0x700000 - 0x704000  [KRN | RW] (ID)
+PGD[2] -> PTB @ 0x603000 [USR | RW]
+  0x800000 - 0x804000 -> 0x800000 - 0x804000  [KRN | RW] (ID)
+
+=== Task 1 (PGD @ 0x700000) ===
+PGD[0] -> PTB @ 0x701000 [USR | RW]
+  0x0 - 0x400000 -> 0x0 - 0x400000  [KRN | RW] (ID)
+PGD[1] -> PTB @ 0x702000 [USR | RW]
+  0x400000 - 0x401000 -> 0x400000 - 0x401000  [USR | RW] (ID)
+  0x500000 - 0x502000 -> 0x500000 - 0x502000  [KRN | RW] (ID)
+  0x600000 - 0x604000 -> 0x600000 - 0x604000  [KRN | RW] (ID)
+  0x700000 - 0x704000 -> 0x700000 - 0x704000  [KRN | RW] (ID)
+PGD[2] -> PTB @ 0x703000 [USR | RW]
+  0x800000 - 0x804000 -> 0x800000 - 0x804000  [KRN | RW] (ID)
+  0x900000 - 0x901000 -> 0x900000 - 0x901000  [USR | RW] (ID)
+  0xa01000 - 0xa02000 -> 0xa00000 - 0xa01000  [USR | RW] (REMAP)
+
+=== Task 2 (PGD @ 0x800000) ===
+PGD[0] -> PTB @ 0x801000 [USR | RW]
+  0x0 - 0x400000 -> 0x0 - 0x400000  [KRN | RW] (ID)
+PGD[1] -> PTB @ 0x802000 [USR | RW]
+  0x400000 - 0x401000 -> 0x400000 - 0x401000  [USR | RW] (ID)
+  0x500000 - 0x502000 -> 0x500000 - 0x502000  [KRN | RW] (ID)
+  0x600000 - 0x604000 -> 0x600000 - 0x604000  [KRN | RW] (ID)
+  0x700000 - 0x704000 -> 0x700000 - 0x704000  [KRN | RW] (ID)
+PGD[2] -> PTB @ 0x803000 [USR | RW]
+  0x800000 - 0x804000 -> 0x800000 - 0x804000  [KRN | RW] (ID)
+  0x901000 - 0x902000 -> 0x901000 - 0x902000  [USR | RW] (ID)
+  0xa02000 - 0xa03000 -> 0xa00000 - 0xa01000  [USR | RW] (REMAP)
+
+=== Task 0 ===
+  pgd        = 0x700000
+  tss_esp0   = 0x501000
+  kstack_top = 0x500fcc (diff = 52 octets, attendu: 52)
+  --- Contenu de la pile (de sp vers tss_esp0) ---
+  pusha[0..7] : 0x0 .. 0x0 (attendu: 0)
+  EIP         : 0x400016
+  CS          : 0x1b
+  EFLAGS      : 0x206 (IF=1)
+  ESP (user)  : 0x901000
+  SS          : 0x23
+=== Task 1 ===
+  pgd        = 0x800000
+  tss_esp0   = 0x502000
+  kstack_top = 0x501fcc (diff = 52 octets, attendu: 52)
+  --- Contenu de la pile (de sp vers tss_esp0) ---
+  pusha[0..7] : 0x0 .. 0x0 (attendu: 0)
+  EIP         : 0x400032
+  CS          : 0x1b
+  EFLAGS      : 0x206 (IF=1)
+  ESP (user)  : 0x902000
+  SS          : 0x23
+
+[syscall] counter = 8720299 (vaddr=0xa02000)
+[syscall] counter = 17544850 (vaddr=0xa02000)
+[syscall] counter = 26399190 (vaddr=0xa02000)
+[syscall] counter = 35327034 (vaddr=0xa02000)
+[syscall] counter = 44233033 (vaddr=0xa02000)
+[syscall] counter = 53138027 (vaddr=0xa02000)
+[syscall] counter = 62036099 (vaddr=0xa02000)
+[syscall] counter = 70962415 (vaddr=0xa02000)
+[syscall] counter = 79769752 (vaddr=0xa02000)
+[syscall] counter = 88688809 (vaddr=0xa02000)
+[syscall] counter = 97031398 (vaddr=0xa02000)
+[syscall] counter = 105941357 (vaddr=0xa02000)
+[syscall] counter = 114849166 (vaddr=0xa02000)
+[syscall] counter = 123415205 (vaddr=0xa02000)
+[syscall] counter = 132347999 (vaddr=0xa02000)
+[syscall] counter = 141235517 (vaddr=0xa02000)
+[syscall] counter = 149966919 (vaddr=0xa02000)
+[syscall] counter = 158773361 (vaddr=0xa02000)
+[syscall] counter = 167706342 (vaddr=0xa02000)
+[syscall] counter = 176610740 (vaddr=0xa02000)
+[syscall] counter = 185486486 (vaddr=0xa02000)
+[syscall] counter = 194432911 (vaddr=0xa02000)
+[syscall] counter = 203351645 (vaddr=0xa02000)
+[syscall] counter = 212069470 (vaddr=0xa02000)
+[syscall] counter = 220970644 (vaddr=0xa02000)
+[syscall] counter = 229112216 (vaddr=0xa02000)
+[syscall] counter = 237680103 (vaddr=0xa02000)
+[syscall] counter = 246495712 (vaddr=0xa02000)
+[syscall] counter = 255391847 (vaddr=0xa02000)
+[syscall] counter = 264181224 (vaddr=0xa02000)
+[syscall] counter = 271124412 (vaddr=0xa02000)
+[syscall] counter = 279477125 (vaddr=0xa02000)
+[syscall] counter = 287246191 (vaddr=0xa02000)
+[syscall] counter = 298993548 (vaddr=0xa02000)
+[syscall] counter = 310374771 (vaddr=0xa02000)
+[syscall] counter = 321744117 (vaddr=0xa02000)
+[syscall] counter = 333865670 (vaddr=0xa02000)
+[syscall] counter = 346863949 (vaddr=0xa02000)
+[syscall] counter = 359336239 (vaddr=0xa02000)
+qemu-system-i386: terminating on signal 15 from pid 64516 (make)

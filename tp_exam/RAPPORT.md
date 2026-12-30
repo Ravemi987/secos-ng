@@ -53,7 +53,7 @@ Adresses virtuelles de la page partagée :
 
 ## 4. Tests
 
-Les modifications liées à l'intégration des tests (`tp_exam/Makefile`, `tp_exam/tp.c`, `tp_exam/user.c`) sont regroupées dans `tp_exam/tests.patch`.
+Les modifications liées à l'intégration des tests (`tp_exam/Makefile` et `tp_exam/tp.c`) sont regroupées dans `tp_exam/tests.patch`.
 
 ### Tests non-destructifs
 

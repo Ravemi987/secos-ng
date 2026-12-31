@@ -1,6 +1,6 @@
 # DM secos
 
-Notes de rendu pour la cartographie mémoire, la suite de tests et les commandes de lancement sous QEMU.
+Explications de notre travail concernant la cartographie mémoire, les tests réalisés, ainsi que les commandes de lancement sous QEMU.
 
 ## 1. Rappels
 
@@ -48,8 +48,8 @@ Modèle flat : `G = 1` (pages de 4 Ko), `Base = 0x00000000`, `Limit = 0xFFFFF` (
 
 Adresses virtuelles de la page partagée :
 
-* T1 : `0x00B00000`
-* T2 : `0x00B01000`
+* T1 : `0x00A01000`
+* T2 : `0x00A02000`
 
 ## 4. Tests
 
@@ -62,7 +62,7 @@ Les modifications liées à l'intégration des tests (`tp_exam/Makefile` et `tp_
 * `gdt_bounds_and_selectors` : lit `GDTR` (base, limite) et les sélecteurs actifs (`CS`, `DS`, `SS`, `TR`).
 * `stacks_and_preemption` : vérifie que `ESP` reste stable avant/après et que la préemption tourne bien.
 
-### Tests destructives (à lancer à part)
+### Tests destructifs (à lancer à part)
 
 * `test_paging_isolation_and_user_span` (`CRASH_TEST_PAGING`) : lecture forcée sur `0x00A02000U` pour tester `#PF` (`int #14`).
 * `test_gdt_invalid_selector_crash` (`CRASH_TEST_GDT`) : chargement de `0xFFF8` hors GDT pour tester `#GP` (`int #13`).

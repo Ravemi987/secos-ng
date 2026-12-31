@@ -72,7 +72,6 @@ void print_paging(const char *name, pde32_t *pgd) {
 
 /* Tasks */
 
-
 void print_task_init(uint32_t id, task_t *tasks) {
     task_t *t = &tasks[id];
     uint32_t *sp = (uint32_t *)t->kstack_top;

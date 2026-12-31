@@ -25,7 +25,7 @@ void __regparm__(1) syscall_handler(int_ctx_t *ctx) {
       return;
     }
 
-    if ((addr < 0x00804000U) ||
+    if ((addr < 0x00900000U) ||
         (addr > (0x00A03000U - sizeof(uint32_t))) ||
         ((addr & 0x3U) != 0)) {
       debug("SYSCALL DENIED: invalid user address %p\n", (void *)addr);

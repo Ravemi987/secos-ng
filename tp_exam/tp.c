@@ -45,6 +45,7 @@ void tp() {
     debug("\n");
 
     /* IDT */
+
     register_irq();
     register_syscall();
 
@@ -63,6 +64,7 @@ void tp() {
     debug("\n");
 
     /* Activation des interruptions */
+    
     force_interrupts_on();
     while(1);
 }
